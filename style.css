@@ -104,6 +104,8 @@ body {
   overflow-x: auto;
 
   scrollbar-width: none;
+
+  scroll-behavior: smooth;
 }
 
 .timeline-items::-webkit-scrollbar {
@@ -122,6 +124,8 @@ body {
   transition: 0.4s;
 
   flex-shrink: 0;
+
+  text-align: center;
 }
 
 .timeline-item.active {
@@ -281,6 +285,8 @@ body {
   font-family: "Cinzel", serif;
 
   margin-bottom: 30px;
+
+  line-height: 1.15;
 }
 
 .text p {
@@ -343,6 +349,8 @@ blockquote {
   font-size: clamp(3rem, 5vw, 5.5rem);
 
   font-family: "Cinzel", serif;
+
+  line-height: 1.15;
 }
 
 .final-content p {
@@ -377,106 +385,6 @@ blockquote {
   letter-spacing: 2px;
 }
 
-/* SCROLL */
-
-.scroll-space {
-  height: 800vh;
-}
-
-/* RESPONSIVO */
-
-@media (max-width: 1100px) {
-  .content {
-    grid-template-columns: 1fr;
-
-    gap: 40px;
-  }
-
-  .image {
-    order: -1;
-  }
-
-  .image img {
-    height: 340px;
-  }
-}
-
-@media (max-width: 768px) {
-  .fixed-screen {
-    padding: 160px 6% 80px;
-  }
-
-  .timeline-item {
-    min-width: 180px;
-    font-size: 1rem;
-  }
-
-  .hero h1 {
-    font-size: 3rem;
-  }
-
-  .hero h2 {
-    font-size: 2rem;
-  }
-
-  .hero p {
-    font-size: 1.25rem;
-  }
-
-  .text h2,
-  .final-content h2,
-  .credits-box h2 {
-    font-size: 2.4rem;
-  }
-
-  .text p,
-  .final-content p,
-  blockquote {
-    font-size: 1.2rem;
-  }
-
-  .highlight {
-    font-size: 1.6rem;
-  }
-}
-
-@media (max-width: 500px) {
-  .fixed-screen {
-    padding: 170px 7% 80px;
-  }
-
-  .hero h1 {
-    font-size: 2.4rem;
-  }
-
-  .hero h2 {
-    font-size: 1.7rem;
-  }
-
-  .text h2,
-  .final-content h2,
-  .credits-box h2 {
-    font-size: 2rem;
-  }
-
-  .subtitle {
-    font-size: 1rem;
-  }
-
-  .text p,
-  .final-content p,
-  blockquote {
-    font-size: 1.1rem;
-  }
-
-  .highlight {
-    font-size: 1.3rem;
-  }
-
-  .credits-box p {
-    font-size: 1.2rem;
-  }
-}
 .creator {
   margin-top: 24px;
 
@@ -489,4 +397,286 @@ blockquote {
   letter-spacing: 2px;
 
   opacity: 0.95;
+}
+
+/* SCROLL */
+
+.scroll-space {
+  height: 800vh;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1100px) {
+  .content {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    text-align: center;
+  }
+
+  .text {
+    max-width: 900px;
+
+    margin: 0 auto;
+  }
+
+  .image {
+    order: -1;
+
+    display: flex;
+    justify-content: center;
+  }
+
+  .image img {
+    width: 100%;
+
+    max-width: 700px;
+
+    height: 320px;
+
+    object-fit: cover;
+  }
+
+  blockquote {
+    border-left: none;
+
+    border-top: 3px solid var(--gold);
+
+    padding-left: 0;
+
+    padding-top: 20px;
+  }
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+  .timeline-wrapper {
+    padding: 18px 4%;
+  }
+
+  .timeline-items {
+    justify-content: flex-start;
+
+    gap: 16px;
+  }
+
+  .timeline-item {
+    min-width: 160px;
+
+    font-size: 0.95rem;
+  }
+
+  .fixed-screen {
+    padding: 150px 6% 70px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 8vw, 4rem);
+
+    line-height: 1.15;
+  }
+
+  .hero h2 {
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+  }
+
+  .hero p {
+    font-size: 1.2rem;
+
+    line-height: 1.7;
+  }
+
+  .content {
+    gap: 24px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .text h2,
+  .final-content h2,
+  .credits-box h2 {
+    font-size: clamp(2.1rem, 6vw, 3rem);
+
+    margin-bottom: 20px;
+  }
+
+  .text p,
+  .final-content p,
+  blockquote {
+    font-size: 1.15rem;
+
+    line-height: 1.75;
+  }
+
+  .image img {
+    height: 260px;
+
+    max-width: 100%;
+  }
+
+  .highlight {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+
+    line-height: 1.5;
+  }
+
+  .credits-box p {
+    font-size: 1.15rem;
+  }
+
+  .creator {
+    font-size: 1rem;
+  }
+}
+
+/* CELULARES */
+
+@media (max-width: 500px) {
+  .timeline-wrapper {
+    padding: 15px 12px;
+  }
+
+  .timeline-items {
+    margin-top: 14px;
+
+    gap: 12px;
+  }
+
+  .timeline-item {
+    min-width: 135px;
+
+    font-size: 0.8rem;
+  }
+
+  .fixed-screen {
+    padding: 140px 18px 50px;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero h2 {
+    font-size: 1.35rem;
+
+    margin-bottom: 20px;
+  }
+
+  .hero p {
+    font-size: 1rem;
+
+    line-height: 1.65;
+  }
+
+  .scroll-indicator {
+    margin-top: 25px;
+
+    font-size: 1rem;
+  }
+
+  .subtitle {
+    font-size: 0.85rem;
+
+    letter-spacing: 2px;
+  }
+
+  .text h2,
+  .final-content h2,
+  .credits-box h2 {
+    font-size: 1.8rem;
+
+    line-height: 1.2;
+  }
+
+  .text p,
+  .final-content p,
+  blockquote {
+    font-size: 1rem;
+
+    line-height: 1.7;
+  }
+
+  .image img {
+    height: 210px;
+
+    border-radius: 20px;
+  }
+
+  .highlight {
+    font-size: 1.15rem;
+
+    line-height: 1.6;
+  }
+
+  .credits-box p {
+    font-size: 1rem;
+  }
+
+  .creator {
+    font-size: 0.9rem;
+
+    margin-top: 18px;
+  }
+
+  .final-content,
+  .credits-content {
+    gap: 24px;
+  }
+}
+
+/* CELULARES MUITO PEQUENOS */
+
+@media (max-width: 360px) {
+  .fixed-screen {
+    padding: 135px 14px 40px;
+  }
+
+  .timeline-item {
+    min-width: 120px;
+
+    font-size: 0.72rem;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .hero h2 {
+    font-size: 1.1rem;
+  }
+
+  .hero p,
+  .text p,
+  .final-content p,
+  blockquote {
+    font-size: 0.9rem;
+  }
+
+  .text h2,
+  .final-content h2,
+  .credits-box h2 {
+    font-size: 1.45rem;
+  }
+
+  .image img {
+    height: 180px;
+  }
+
+  .highlight {
+    font-size: 0.95rem;
+  }
+
+  .credits-box p,
+  .creator {
+    font-size: 0.85rem;
+  }
 }
