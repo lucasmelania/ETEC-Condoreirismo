@@ -1,0 +1,492 @@
+:root {
+  --gold: #d4af37;
+  --text: #f6e8c9;
+
+  --hero-bg:
+    linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.88)),
+    url("./img/Independencia.jpg");
+
+  --contexto-bg:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)),
+    url("./img/_image.webp");
+
+  --caracteristicas-bg:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)),
+    url("./img/NavioNegreiro.jpg");
+
+  --critica-bg:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)),
+    url("./img/PoetadosEscravos.jpg");
+
+  --abolicionismo-bg:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)),
+    url("./img/Missa.jpg");
+
+  --iluminismo-bg:
+    linear-gradient(rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.9)),
+    url("./img/AgoraSim.jpg");
+
+  --final-bg:
+    linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.95)),
+    url("./img/PoetadosEscravos2.jpg");
+
+  --credits-bg:
+    linear-gradient(rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.95)),
+    url("./img/Final.jpg");
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #050505;
+  color: var(--text);
+  font-family: "Cormorant Garamond", serif;
+}
+
+/* TIMELINE */
+
+.timeline-wrapper {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  z-index: 999;
+
+  padding: 22px 5%;
+
+  backdrop-filter: blur(10px);
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.3),
+    transparent
+  );
+}
+
+.timeline-line {
+  width: 100%;
+  height: 5px;
+
+  background: #2a2a2a;
+
+  border-radius: 50px;
+
+  overflow: hidden;
+}
+
+.timeline-progress {
+  width: 0%;
+  height: 100%;
+
+  background: var(--gold);
+}
+
+.timeline-items {
+  margin-top: 18px;
+
+  display: flex;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+}
+
+.timeline-items::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline-item {
+  min-width: max-content;
+
+  color: #8d8d8d;
+
+  font-size: 1.15rem;
+
+  font-weight: 600;
+
+  transition: 0.4s;
+
+  flex-shrink: 0;
+}
+
+.timeline-item.active {
+  color: var(--text);
+
+  transform: translateY(-4px);
+}
+
+/* SECTIONS */
+
+.fixed-screen {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 150px 7% 90px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  background-size: cover;
+  background-position: center;
+}
+
+.fixed-screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* FUNDOS */
+
+[data-bg="hero"] {
+  background: var(--hero-bg);
+}
+
+[data-bg="contexto"] {
+  background: var(--contexto-bg);
+}
+
+[data-bg="caracteristicas"] {
+  background: var(--caracteristicas-bg);
+}
+
+[data-bg="critica"] {
+  background: var(--critica-bg);
+}
+
+[data-bg="abolicionismo"] {
+  background: var(--abolicionismo-bg);
+}
+
+[data-bg="iluminismo"] {
+  background: var(--iluminismo-bg);
+}
+
+[data-bg="final"] {
+  background: var(--final-bg);
+}
+
+[data-bg="credits"] {
+  background: var(--credits-bg);
+}
+
+/* HERO */
+
+.hero-content {
+  max-width: 1100px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(4rem, 7vw, 7rem);
+
+  font-family: "Cinzel", serif;
+
+  line-height: 1.1;
+
+  margin-bottom: 20px;
+}
+
+.hero h2 {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+
+  color: var(--gold);
+
+  margin-bottom: 35px;
+}
+
+.hero p {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+
+  line-height: 1.8;
+}
+
+.scroll-indicator {
+  margin-top: 45px;
+
+  color: var(--gold);
+
+  font-size: 1.3rem;
+
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+/* CONTENT */
+
+.content {
+  width: 100%;
+  max-width: 1500px;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 70px;
+
+  align-items: center;
+}
+
+.subtitle {
+  display: inline-block;
+
+  margin-bottom: 24px;
+
+  color: var(--gold);
+
+  text-transform: uppercase;
+
+  letter-spacing: 3px;
+
+  font-size: 1.2rem;
+
+  font-weight: 700;
+}
+
+.text h2 {
+  font-size: clamp(3rem, 5vw, 5rem);
+
+  font-family: "Cinzel", serif;
+
+  margin-bottom: 30px;
+}
+
+.text p {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+
+  line-height: 1.9;
+
+  margin-bottom: 35px;
+}
+
+blockquote {
+  border-left: 4px solid var(--gold);
+
+  padding-left: 24px;
+
+  color: var(--gold);
+
+  font-style: italic;
+
+  font-size: clamp(1.5rem, 2vw, 2rem);
+
+  line-height: 1.7;
+}
+
+.image img {
+  width: 100%;
+  height: 70vh;
+
+  object-fit: cover;
+
+  border-radius: 28px;
+
+  border: 1px solid rgba(212, 175, 55, 0.35);
+
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* FINAL */
+
+.final-panel,
+.credits-panel {
+  text-align: center;
+}
+
+.final-content,
+.credits-content {
+  width: 100%;
+  max-width: 1200px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 35px;
+}
+
+.final-content h2,
+.credits-box h2 {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+
+  font-family: "Cinzel", serif;
+}
+
+.final-content p {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+
+  line-height: 1.9;
+
+  max-width: 900px;
+}
+
+.highlight {
+  font-size: clamp(2rem, 3vw, 3.5rem);
+
+  color: var(--gold);
+
+  line-height: 1.5;
+
+  font-family: "Cinzel", serif;
+
+  max-width: 1000px;
+}
+
+.credits-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.credits-box p {
+  font-size: clamp(1.6rem, 2vw, 2.2rem);
+
+  letter-spacing: 2px;
+}
+
+/* SCROLL */
+
+.scroll-space {
+  height: 800vh;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1100px) {
+  .content {
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+  }
+
+  .image {
+    order: -1;
+  }
+
+  .image img {
+    height: 340px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fixed-screen {
+    padding: 160px 6% 80px;
+  }
+
+  .timeline-item {
+    min-width: 180px;
+    font-size: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1.25rem;
+  }
+
+  .text h2,
+  .final-content h2,
+  .credits-box h2 {
+    font-size: 2.4rem;
+  }
+
+  .text p,
+  .final-content p,
+  blockquote {
+    font-size: 1.2rem;
+  }
+
+  .highlight {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .fixed-screen {
+    padding: 170px 7% 80px;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+
+  .text h2,
+  .final-content h2,
+  .credits-box h2 {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .text p,
+  .final-content p,
+  blockquote {
+    font-size: 1.1rem;
+  }
+
+  .highlight {
+    font-size: 1.3rem;
+  }
+
+  .credits-box p {
+    font-size: 1.2rem;
+  }
+}
+.creator {
+  margin-top: 24px;
+
+  color: var(--gold);
+
+  font-size: clamp(1.3rem, 2vw, 2rem);
+
+  font-family: "Cinzel", serif;
+
+  letter-spacing: 2px;
+
+  opacity: 0.95;
+}
